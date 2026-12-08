@@ -11,8 +11,8 @@ import EnhancedSearchBox from "./enhancedSearch";
 import {usePlausible} from "next-plausible";
 import {EventType} from "@/lib/event";
 import AIHintText from "./AIHintText";
-import Image from "next/image";
 import MobileHeader from "./MobileHeader";
+import { DiscoveryTitle } from "@/components/DiscoveryTitle";
 
 interface Props {
   header: string;
@@ -77,48 +77,37 @@ const SearchArea = (props: Props): JSX.Element => {
           timeout={300}
           easing={"linear"}
         >
-        <div className="flex items-start gap-8">
-          <Image
-            src="/icons/discovery_logo.svg"
-            alt="Data Discovery Logo"
-            width={80}
-            height={80}
-            className="flex-shrink-0"
-            style={{ objectFit: "contain" }}
-          />
-          <div className="flex flex-col min-w-0">
-            <h2 className="m-0">{props.header}</h2>
-            <div
-              className="text-s sm:text-left sm:mt-[1em]"
-              style={{ textWrap: "balance" }}
+        <DiscoveryTitle title={props.header}>
+          <div
+            className="text-s sm:text-left sm:mt-[1em]"
+            style={{ textWrap: "balance" }}
+          >
+            This platform provides access to spatially indexed and curated
+            databases, specifically designed for conducting health equity
+            research.{" "}
+            <button
+              type="button"
+              onClick={() => {
+                const target = document.getElementById("sdoh-learn-more");
+                if (target) {
+                  target.scrollIntoView({ behavior: "smooth" });
+                }
+                plausible(EventType.ClickedGetStarted);
+              }}
+              style={{
+                cursor: "pointer",
+                background: "transparent",
+                border: "none",
+                padding: 0,
+                font: "inherit",
+              }}
+              className="no-underline text-frenchviolet"
             >
-              This platform provides access to spatially indexed and curated
-              databases, specifically designed for conducting health equity
-              research.{" "}
-              <button
-                type="button"
-                onClick={() => {
-                  const target = document.getElementById("sdoh-learn-more");
-                  if (target) {
-                    target.scrollIntoView({ behavior: "smooth" });
-                  }
-                  plausible(EventType.ClickedGetStarted);
-                }}
-                style={{
-                  cursor: "pointer",
-                  background: "transparent",
-                  border: "none",
-                  padding: 0,
-                  font: "inherit",
-                }}
-                className="no-underline text-frenchviolet"
-              >
-                <strong>Get started &rarr;</strong>
-              </button>
-            </div>
-            {aiSearch && <AIHintText />}
+              <strong>Get started &rarr;</strong>
+            </button>
           </div>
-        </div>
+          {aiSearch && <AIHintText />}
+        </DiscoveryTitle>
         </Collapse>
       </Grid>
       <Grid

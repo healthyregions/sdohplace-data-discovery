@@ -131,6 +131,7 @@ const NavBar = (): JSX.Element => {
 
   const resourcesItems = [
     { title: "Data Discovery", url: "https://search.sdohplace.org" },
+    { title: "About", url: "/about", subitem: true },
     { title: "Data Refuge", url: "https://sdohplace.org/data-refuge" },
     { title: "Community Toolkit", url: "https://toolkit.sdohplace.org" },
     { title: "SDOH Guides", url: "https://sdohplace.org/guides" },
